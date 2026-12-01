@@ -1,0 +1,205 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import QRCode from "qrcode";
+import { FONT, UPI } from "@/lib/config";
+
+function upiLink(amount: number) {
+  const pa = encodeURIComponent(UPI.id);
+  const pn = encodeURIComponent(UPI.payeeName);
+  const am = encodeURIComponent(String(amount));
+  const tn = encodeURIComponent(UPI.note);
+  return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
+}
+
+function isMobileDevice() {
+  return typeof navigator !== "undefined" && /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
+}
+
+export default function UpiPaymentModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const [amount, setAmount] = useState<number>(UPI.defaultAmount);
+  const [editing, setEditing] = useState(false);
+  const [qr, setQr] = useState("");
+  const [mobile, setMobile] = useState(false);
+
+  useEffect(() => setMobile(isMobileDevice()), []);
+
+  useEffect(() => {
+    if (!open) return;
+    const amt = Math.max(1, Math.round(Number(amount) || UPI.defaultAmount));
+    QRCode.toDataURL(upiLink(amt), { width: 240, margin: 1 })
+      .then(setQr)
+      .catch(() => setQr(""));
+  }, [open, amount]);
+
+  if (!open) return null;
+
+  const payNow = () => {
+    const link = upiLink(Math.max(1, Math.round(Number(amount) || UPI.defaultAmount)));
+    try {
+      window.location.href = link;
+    } catch {
+      window.open(link, "_self");
+    }
+  };
+
+  return (
+    <div
+      onClick={onClose}
+      style={{
+        position: "fixed",
+        inset: 0,
+        background: "rgba(0,0,0,0.55)",
+        zIndex: 99999,
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        padding: 16,
+      }}
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          width: "100%",
+          maxWidth: 380,
+          maxHeight: "90vh",
+          overflowY: "auto",
+          background: "#fff",
+          borderRadius: 18,
+          padding: "22px 20px",
+          boxShadow: "0 12px 40px rgba(0,0,0,0.3)",
+          fontFamily: FONT,
+        }}
+      >
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 6 }}>
+          <h3 style={{ margin: 0, fontSize: 18, fontWeight: 800, color: "#1a1a1a" }}>ऑनलाइन पेमेंट — UPI</h3>
+          <button
+            onClick={onClose}
+            style={{ border: "none", background: "transparent", fontSize: 24, lineHeight: 1, cursor: "pointer", color: "#888" }}
+          >
+            ×
+          </button>
+        </div>
+
+        <div style={{ background: "#f6f6f6", borderRadius: 12, padding: "14px 16px", marginBottom: 16 }}>
+          <div style={{ fontSize: 12, color: "#888", marginBottom: 4 }}>देय राशि (Amount)</div>
+          {editing ? (
+            <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+              <span style={{ fontSize: 22, fontWeight: 800, color: "#1a7a3a" }}>₹</span>
+              <input
+                autoFocus
+                type="number"
+                min={1}
+                value={amount}
+                onChange={(e) => setAmount(Number(e.target.value))}
+                style={{
+                  flex: 1,
+                  fontSize: 20,
+                  fontWeight: 700,
+                  padding: "6px 10px",
+                  border: "2px solid #d4b856",
+                  borderRadius: 8,
+                  outline: "none",
+                  width: "100%",
+                }}
+              />
+              <button
+                onClick={() => setEditing(false)}
+                style={{
+                  border: "none",
+                  background: "#1a7a3a",
+                  color: "#fff",
+                  borderRadius: 8,
+                  padding: "7px 12px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                ठीक
+              </button>
+            </div>
+          ) : (
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+              <div style={{ fontSize: 26, fontWeight: 800, color: "#1a7a3a" }}>₹{amount}</div>
+              <button
+                onClick={() => setEditing(true)}
+                style={{
+                  border: "1px solid #d4b856",
+                  background: "#fff8e6",
+                  color: "#8a6d1f",
+                  borderRadius: 8,
+                  padding: "5px 12px",
+                  fontSize: 12,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                बदलें
+              </button>
+            </div>
+          )}
+        </div>
+
+        {mobile ? (
+          <>
+            <p style={{ margin: "0 0 14px", fontSize: 13, color: "#666" }}>
+              बटन दबाते ही आपका UPI ऐप (PhonePe / GPay / Paytm) खुल जाएगा। पेमेंट करके स्क्रीनशॉट WhatsApp पर भेज दें।
+            </p>
+            <button
+              onClick={payNow}
+              style={{
+                width: "100%",
+                padding: "14px",
+                background: "linear-gradient(135deg, #1a8f45 0%, #137a37 100%)",
+                color: "#fff",
+                border: "none",
+                borderRadius: 100,
+                fontSize: 16,
+                fontWeight: 800,
+                cursor: "pointer",
+                boxShadow: "0 4px 14px rgba(19,122,55,0.35)",
+              }}
+            >
+              UPI ऐप से ₹{amount} भुगतान करें
+            </button>
+            {qr && (
+              <details style={{ marginTop: 14 }}>
+                <summary style={{ cursor: "pointer", fontSize: 12, color: "#777", textAlign: "center" }}>या QR स्कैन करें</summary>
+                <div style={{ textAlign: "center", marginTop: 10 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={qr} alt="UPI QR" style={{ width: 200, height: 200 }} />
+                </div>
+              </details>
+            )}
+          </>
+        ) : (
+          <>
+            <p style={{ margin: "0 0 14px", fontSize: 13, color: "#666", textAlign: "center" }}>
+              अपने फ़ोन के किसी भी UPI ऐप (PhonePe / GPay / Paytm) से यह QR स्कैन करके ₹{amount} का भुगतान करें। फिर स्क्रीनशॉट WhatsApp पर भेज दें।
+            </p>
+            <div style={{ textAlign: "center" }}>
+              {qr ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={qr} alt="UPI QR" style={{ width: 240, height: 240, border: "1px solid #eee", borderRadius: 12 }} />
+              ) : (
+                <div style={{ height: 240, display: "flex", alignItems: "center", justifyContent: "center", color: "#aaa" }}>
+                  QR बन रहा है…
+                </div>
+              )}
+            </div>
+          </>
+        )}
+
+        <div style={{ fontSize: 12, color: "#777", marginTop: 16, borderTop: "1px solid #eee", paddingTop: 12 }}>
+          <div>
+            प्राप्तकर्ता: <b style={{ color: "#333" }}>{UPI.payeeName}</b>
+          </div>
+          <div style={{ wordBreak: "break-all" }}>
+            UPI ID: <b style={{ color: "#333" }}>{UPI.id}</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
