@@ -1,6 +1,8 @@
-const DISCLAIMER = `SUTRA GOLD+ is an Ayurvedic proprietary medicine manufactured by RoyalVeda Healthcare. This product is not intended to diagnose, treat, cure, or prevent any disease. Results may vary from person to person. The statements made on this website have not been evaluated by any regulatory authority.
+import { LP_CONFIG, SITE } from "@/lib/config";
 
-This product is meant for adult males above 18 years of age only. Consult a qualified Ayurvedic or medical practitioner before use if you have any underlying health condition, are on prescription medication, or have known allergies to any of the listed ingredients.
+const DISCLAIMER = `${LP_CONFIG.LP_PRODUCT_NAME} is an Ayurvedic herbal wellness product by ${SITE.brandName}. This product is not intended to diagnose, treat, cure, or prevent any disease. Results may vary from person to person. The statements made on this website have not been evaluated by any regulatory authority.
+
+This product is meant for adults above 18 years of age only. Consult a qualified Ayurvedic or medical practitioner before use if you have any underlying health condition, are on prescription medication, or have known allergies to any of the listed ingredients.
 
 Do not exceed the recommended dosage. Keep out of reach of children. Store in a cool, dry place away from direct sunlight.`;
 
@@ -14,13 +16,13 @@ const TERMS = `1. AGE RESTRICTION: This product is strictly for adults aged 18 y
 
 5. RETURN & REFUND: Returns are accepted only if the product is received in damaged or incorrect condition. Report must be raised within 24 hours of delivery with photographic evidence. Refunds will be processed within 7–10 business days after verification.
 
-6. PRODUCT AUTHENTICITY: All products sold on this website are 100% genuine and sourced directly from RoyalVeda Healthcare.
+6. PRODUCT AUTHENTICITY: All products sold on this website are 100% genuine and sourced directly from ${SITE.brandName}.
 
 7. PRIVACY: Your personal information (name, phone, address) is collected solely for order fulfillment purposes and is not shared with any third party for marketing purposes.
 
 8. GOVERNING LAW: These terms are governed by the laws of India. Any disputes shall be subject to the jurisdiction of courts in Haryana, India.`;
 
-const PRIVACY = `RoyalVeda Healthcare ("we", "us", or "our") is committed to protecting your personal data and privacy.
+const PRIVACY = `${SITE.brandName} ("we", "us", or "our") is committed to protecting your personal data and privacy.
 
 INFORMATION WE COLLECT:
 We collect your name, mobile number, delivery address, and pincode for the sole purpose of processing and delivering your order.
@@ -28,7 +30,7 @@ We collect your name, mobile number, delivery address, and pincode for the sole 
 HOW WE USE YOUR DATA:
 - To process and confirm your order
 - To communicate order status and delivery updates via phone/WhatsApp
-- To maintain internal sales records (Google Sheets CRM)
+- To maintain internal sales records
 Your data is never sold, rented, or shared with external marketing parties.
 
 DISCREET PACKAGING:
@@ -41,16 +43,16 @@ YOUR RIGHTS:
 You may request deletion or correction of your personal data by contacting us at the number listed below.
 
 CONTACT:
-For any privacy-related concerns, call or WhatsApp us at +91 89681 22246.`;
+For any privacy-related concerns, call or WhatsApp us at ${SITE.helplineSpaced}.`;
 
-const DATA_DELETION = `RoyalVeda Healthcare apne graahakon aur upyogkartaon ke data ko unke kehne par hata deti hai.
+const DATA_DELETION = `${SITE.brandName} apne graahakon aur upyogkartaon ke data ko unke kehne par hata deti hai.
 
 APNA DATA HATWANE KE LIYE:
 Neeche diye kisi bhi tarike se sampark karein aur "Data Deletion Request" likhein:
 
-  Email    : help@royalvedahealthcare.com
-  WhatsApp : +91 89681 22246
-  Phone    : +91 89681 22246
+  Email    : ${LP_CONFIG.LP_CONTACT_EMAIL}
+  WhatsApp : ${SITE.helplineSpaced}
+  Phone    : ${SITE.helplineSpaced}
 
 Sampark karte samay apna registered mobile number ya order number zaroor batayein, taaki hum aapka record theek se dhoondh sakein.
 

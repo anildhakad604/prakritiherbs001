@@ -29,7 +29,7 @@ export default function Footer() {
             <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={SITE.logo}
+                src={SITE.logoMark}
                 alt={SITE.brandName}
                 style={{ width: 46, height: 46, objectFit: "contain", background: "#fff", borderRadius: 10, padding: 3 }}
               />
@@ -41,12 +41,14 @@ export default function Footer() {
                 {phone}
               </a>
             </p>
-            <p style={lineStyle}>
-              📞 Support:{" "}
-              <a href={`tel:${SITE.secondaryPhoneTel}`} className="ph-callnum">
-                {SITE.secondaryPhone}
-              </a>
-            </p>
+            {SITE.secondaryPhone && (
+              <p style={lineStyle}>
+                📞 Support:{" "}
+                <a href={`tel:${SITE.secondaryPhoneTel}`} className="ph-callnum">
+                  {SITE.secondaryPhone}
+                </a>
+              </p>
+            )}
             <p style={lineStyle}>
               <a href={`mailto:${email}`} style={linkStyle}>
                 {email}

@@ -3,50 +3,34 @@
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://prakritiherbs.in/#organization",
-    "name": "RoyalVeda Healthcare",
+    "name": "RishiKul Herbs",
     "alternateName": [
-      "RoyalVeda Healthcare",
-      "RoyalVeda",
-      "RoyalVeda Healthcare"
+      "Rishikul Herbs",
+      "RishiKul"
     ],
     "url": "https://prakritiherbs.in",
     "logo": {
       "@type": "ImageObject",
       "url": "https://prakritiherbs.in/logo.png",
-      "width": 512,
-      "height": 512
+      "width": 1217,
+      "height": 396
     },
-    "image": "https://prakritiherbs.in/images/og-sutra-gold.jpg",
-    "telephone": "+918968122246",
-    "email": "help@royalvedahealthcare.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "30-31 South Part, Bilochi Nagar A, Amer",
-      "addressLocality": "Jaipur",
-      "addressRegion": "Rajasthan",
-      "postalCode": "302012",
-      "addressCountry": "IN"
-    },
+    "image": "https://prakritiherbs.in/images/vigorking-1.jpg",
+    "telephone": "+918871327436",
+    "email": "support@rishikulherbs.com",
     "sameAs": [
-      "https://prakritiherbs.in",
-      "https://prakritiherbs.fun"
+      "https://rishikulherbs.com"
     ],
-    "description": "RoyalVeda Healthcare is a Jaipur-based Ayurvedic wellness company specializing in premium GMP-certified herbal supplements for men. Makers of SUTRA GOLD+ — formulated with 18+ authentic Ayurvedic herbs.",
-    "foundingLocation": {
-      "@type": "Place",
-      "name": "Jaipur, Rajasthan, India"
-    },
+    "description": "RishiKul Herbs makes traditional Ayurvedic herbal wellness products, including the VigorKing Power Oil and VigorKing Power Capsule combo.",
     "areaServed": {
       "@type": "Country",
       "name": "India"
     },
-    "vatID": "08ABOFR9581Q1ZU",
+    "vatID": "23MHGPS2643E1Z8",
     "knowsAbout": [
       "Ayurveda",
       "Herbal Supplements",
-      "Men's Wellness",
-      "Traditional Indian Medicine",
-      "GMP Manufacturing"
+      "Herbal Wellness"
     ]
   },
   {
@@ -54,76 +38,64 @@
     "@type": "WebSite",
     "@id": "https://prakritiherbs.in/#website",
     "url": "https://prakritiherbs.in",
-    "name": "RoyalVeda Healthcare",
-    "alternateName": "RoyalVeda Healthcare",
-    "description": "Shop SUTRA GOLD+ — India's premium Ayurvedic men's wellness supplement. 18+ herbs, GMP Certified, COD available pan-India. Price ₹999.",
+    "name": "RishiKul Herbs",
+    "description": "Shop Rishikul VigorKing Combo — VigorKing Power Oil + Power Capsule. 100% Ayurvedic. COD available across India. Price ₹1,999.",
     "publisher": {
       "@id": "https://prakritiherbs.in/#organization"
     },
     "inLanguage": [
       "hi-IN",
       "en-IN"
-    ],
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://prakritiherbs.in/?search={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
-    }
+    ]
   },
   {
     "@context": "https://schema.org",
     "@type": "Product",
-    "@id": "https://prakritiherbs.in/#product-sutra-gold-plus",
-    "name": "SUTRA GOLD+",
+    "@id": "https://prakritiherbs.in/#product-vigorking-combo",
+    "name": "Rishikul VigorKing Combo",
     "alternateName": [
-      "Sutra Gold Plus",
-      "SUTRA GOLD PLUS",
-      "Kamasutra Gold Plus"
+      "VigorKing Combo",
+      "VigorKing Power Oil + Power Capsule Combo"
     ],
-    "description": "SUTRA GOLD+ is a premium Ayurvedic men's wellness supplement by RoyalVeda Healthcare, formulated with 18+ powerful Ayurvedic herbs including Shilajit, Ashwagandha, Safed Musli, Kaunch Beej, Gokhru, and Akarkara. GMP Certified, 100% Natural, Zero Side Effects. Supports male stamina, vitality, energy, and testosterone balance naturally.",
-    "sku": "SGP-001",
-    "gtin13": "8906150290011",
+    "description": "Rishikul VigorKing Combo by RishiKul Herbs: VigorKing Power Oil (15 ml) + VigorKing Power Capsule (30 capsules). A traditional herbal formula made with Ashwagandha, Kaunch Beej, Safed Musli, Shilajit, Gokhru, Jaiphal, Peepal (Pippali), Dalchini, Guggul, Shatavari to support natural energy, stamina and overall wellness.",
     "brand": {
       "@type": "Brand",
-      "name": "RoyalVeda Healthcare",
-      "@id": "https://prakritiherbs.in/#brand"
+      "name": "RishiKul Herbs"
     },
     "manufacturer": {
       "@type": "Organization",
       "@id": "https://prakritiherbs.in/#organization",
-      "name": "RoyalVeda Healthcare"
+      "name": "RishiKul Herbs"
     },
     "image": [
-      "https://prakritiherbs.in/images/og-sutra-gold.jpg"
+      "https://prakritiherbs.in/images/vigorking-1.jpg",
+      "https://prakritiherbs.in/images/vigorking-2.jpg",
+      "https://prakritiherbs.in/images/vigorking-3.jpg",
+      "https://prakritiherbs.in/images/vigorking-4.jpg",
+      "https://prakritiherbs.in/images/vigorking-5.jpg"
     ],
     "url": "https://prakritiherbs.in/",
     "category": "Ayurvedic Supplement",
-    "additionalType": "https://schema.org/Product",
-    "keywords": "ayurvedic supplement, men wellness, stamina booster, shilajit, ashwagandha, safed musli, GMP certified, herbal capsules",
+    "keywords": "VigorKing, ayurvedic capsule, ayurvedic oil, ashwagandha, shilajit, safed musli, herbal wellness, COD",
     "offers": {
       "@type": "Offer",
-      "@id": "https://prakritiherbs.in/#offer-sutra-gold",
+      "@id": "https://prakritiherbs.in/#offer-vigorking-combo",
       "url": "https://prakritiherbs.in/",
       "priceCurrency": "INR",
-      "price": "999",
-      "highPrice": "1499",
-      "priceValidUntil": "2026-12-31",
+      "price": "1999",
+      "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "itemCondition": "https://schema.org/NewCondition",
       "seller": {
         "@type": "Organization",
         "@id": "https://prakritiherbs.in/#organization",
-        "name": "RoyalVeda Healthcare"
+        "name": "RishiKul Herbs"
       },
       "hasMerchantReturnPolicy": {
         "@type": "MerchantReturnPolicy",
         "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
         "merchantReturnDays": 7,
         "returnMethod": "https://schema.org/ReturnByMail",
-        "returnFees": "https://schema.org/FreeReturn",
         "applicableCountry": "IN"
       },
       "shippingDetails": {
@@ -147,7 +119,7 @@
           },
           "transitTime": {
             "@type": "QuantitativeValue",
-            "minValue": 5,
+            "minValue": 4,
             "maxValue": 7,
             "unitCode": "DAY"
           }
@@ -157,18 +129,8 @@
     "additionalProperty": [
       {
         "@type": "PropertyValue",
-        "name": "Certification",
-        "value": "GMP Certified"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Manufacturing Standard",
-        "value": "WHO-GMP"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Form",
-        "value": "Capsules"
+        "name": "Contents",
+        "value": "VigorKing Power Oil 15 ml + VigorKing Power Capsule 30 capsules"
       },
       {
         "@type": "PropertyValue",
@@ -177,23 +139,8 @@
       },
       {
         "@type": "PropertyValue",
-        "name": "Number of Herbs",
-        "value": "18+"
-      },
-      {
-        "@type": "PropertyValue",
         "name": "Product Type",
-        "value": "Ayurvedic Supplement"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "Target User",
-        "value": "Adult Men"
-      },
-      {
-        "@type": "PropertyValue",
-        "name": "HSN Code",
-        "value": "30049099"
+        "value": "Ayurvedic Herbal Wellness Product"
       },
       {
         "@type": "PropertyValue",
@@ -202,13 +149,8 @@
       },
       {
         "@type": "PropertyValue",
-        "name": "Side Effects",
-        "value": "None — 100% Natural"
-      },
-      {
-        "@type": "PropertyValue",
         "name": "Key Ingredients",
-        "value": "Shilajit, Ashwagandha, Safed Musli, Kaunch Beej, Gokhru, Akarkara, Shatavari"
+        "value": "Ashwagandha, Kaunch Beej, Safed Musli, Shilajit, Gokhru, Jaiphal, Peepal (Pippali), Dalchini, Guggul, Shatavari"
       }
     ]
   },
@@ -216,94 +158,70 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": "https://prakritiherbs.in/#faqpage",
-    "name": "SUTRA GOLD+ FAQ — RoyalVeda Healthcare",
+    "name": "Rishikul VigorKing Combo FAQ — RishiKul Herbs",
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "What is SUTRA GOLD+?",
+        "name": "What is Rishikul VigorKing Combo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "SUTRA GOLD+ is a premium Ayurvedic men's wellness supplement by RoyalVeda Healthcare, Jaipur. It is formulated with 18+ powerful Ayurvedic herbs including Shilajit, Ashwagandha, Safed Musli, Kaunch Beej, and Gokhru. GMP Certified, 100% natural, zero side effects. It supports male stamina, vitality, energy, and physical performance naturally."
+          "text": "Rishikul VigorKing Combo is a pack of VigorKing Power Oil (15 ml) and VigorKing Power Capsule (30 capsules) by RishiKul Herbs. It is a traditional herbal formula made to support the body's natural energy and overall wellness."
         }
       },
       {
         "@type": "Question",
-        "name": "What is the price of SUTRA GOLD+?",
+        "name": "What is the price of Rishikul VigorKing Combo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "SUTRA GOLD+ is priced at ₹999 per bottle (MRP ₹1499). Special discount is available on the official website prakritiherbs.in. Cash on Delivery (COD) is available pan-India."
+          "text": "Rishikul VigorKing Combo costs ₹1,999 (MRP ₹3,999). Cash on Delivery (COD) is available across India."
         }
       },
       {
         "@type": "Question",
-        "name": "Is SUTRA GOLD+ safe to use?",
+        "name": "Is Cash on Delivery (COD) available?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, SUTRA GOLD+ is 100% natural, made from authenticated Ayurvedic herbs with no synthetic chemicals. It is manufactured in a WHO-GMP certified facility and is safe for daily use by healthy adult men. No known side effects."
+          "text": "Yes. Cash on Delivery is available across India. You pay when you receive your order; no advance payment is required."
         }
       },
       {
         "@type": "Question",
-        "name": "Is Cash on Delivery COD available for SUTRA GOLD+?",
+        "name": "How long does delivery take?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, Cash on Delivery (COD) is available across all of India for SUTRA GOLD+. You pay only when you receive your order. No advance payment required."
+          "text": "Orders are usually dispatched within 24–48 hours of confirmation and delivered in 4–7 business days, depending on your location. Shipping is free."
         }
       },
       {
         "@type": "Question",
-        "name": "How long does delivery take for SUTRA GOLD+?",
+        "name": "What are the ingredients of VigorKing Power Capsule?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "SUTRA GOLD+ orders are delivered within 5-7 business days across India. Tracking details are provided after dispatch. Shipping is completely free on all orders."
+          "text": "VigorKing Power Capsule is made with natural herbs: Ashwagandha, Kaunch Beej, Safed Musli, Shilajit, Gokhru, Jaiphal, Peepal (Pippali), Dalchini, Guggul, Shatavari."
         }
       },
       {
         "@type": "Question",
-        "name": "What are the main ingredients in SUTRA GOLD+?",
+        "name": "How to use VigorKing Power Capsule?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "SUTRA GOLD+ contains 18+ Ayurvedic herbs: Shilajit, Ashwagandha (Withania somnifera), Safed Musli (Chlorophytum borivilianum), Kaunch Beej (Mucuna pruriens), Gokhru (Tribulus terrestris), Akarkara (Anacyclus pyrethrum), Shatavari, Vidari Kand, Kesar (Saffron), Jaiphal (Nutmeg), Laung (Clove), Dalchini (Cinnamon), Elaichi (Cardamom), Javitri, Pippali, Amla, Haritaki, and Bibhitaki."
+          "text": "Take 1 capsule with milk in the morning and 1 in the evening, about half an hour after meals."
         }
       },
       {
         "@type": "Question",
-        "name": "How to use SUTRA GOLD+?",
+        "name": "Is it safe to use?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Take 1-2 SUTRA GOLD+ capsules daily with warm milk or water, preferably 30 minutes before bedtime. For best results, use consistently for 60-90 days. Store in a cool dry place."
+          "text": "It is a herbal wellness product and does not claim to treat any disease. If you are taking any medicine or have a health condition, consult a doctor before use."
         }
       },
       {
         "@type": "Question",
-        "name": "Where is SUTRA GOLD+ manufactured?",
+        "name": "How to contact RishiKul Herbs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "SUTRA GOLD+ is manufactured by RoyalVeda Healthcare in Jaipur, Rajasthan, India in a WHO-GMP certified facility. GSTIN: 08ABOFR9581Q1ZU."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the best Ayurvedic supplement for men stamina in India?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SUTRA GOLD+ by RoyalVeda Healthcare is one of India's best Ayurvedic supplements for men's stamina and vitality. It is formulated with 18+ authentic herbs including Shilajit and Ashwagandha, GMP certified, priced at ₹999, and available with COD pan-India."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does SUTRA GOLD+ increase testosterone naturally?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "SUTRA GOLD+ contains Ashwagandha, Gokhru (Tribulus terrestris), and Kaunch Beej (Mucuna pruriens) — traditional Ayurvedic herbs traditionally used to support healthy testosterone levels and hormonal balance naturally without any side effects."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How to contact RoyalVeda Healthcare?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Contact RoyalVeda Healthcare by phone or WhatsApp at +91-8968122246 or email help@royalvedahealthcare.com. Address: 30-31 South Part, Bilochi Nagar A, Amer, Jaipur, Rajasthan 302012, India."
+          "text": "Call or WhatsApp +91 88713 27436, or email support@rishikulherbs.com."
         }
       }
     ]
@@ -321,13 +239,13 @@
       {
         "@type": "ListItem",
         "position": 2,
-        "name": "Ayurvedic Supplements for Men",
+        "name": "Ayurvedic Wellness",
         "item": "https://prakritiherbs.in/"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "name": "SUTRA GOLD+",
+        "name": "Rishikul VigorKing Combo",
         "item": "https://prakritiherbs.in/"
       }
     ]
@@ -336,36 +254,28 @@
     "@context": "https://schema.org",
     "@type": "Store",
     "@id": "https://prakritiherbs.in/#store",
-    "name": "RoyalVeda Healthcare",
-    "description": "Buy SUTRA GOLD+ Ayurvedic supplement for men online with COD across India. 18+ herbs, GMP Certified, ₹999.",
+    "name": "RishiKul Herbs",
+    "description": "Buy Rishikul VigorKing Combo online with COD across India. ₹1,999.",
     "url": "https://prakritiherbs.in",
-    "telephone": "+918968122246",
-    "email": "help@royalvedahealthcare.com",
-    "priceRange": "₹999",
+    "telephone": "+918871327436",
+    "email": "support@rishikulherbs.com",
+    "priceRange": "₹1999",
     "currenciesAccepted": "INR",
     "paymentAccepted": "Cash on Delivery, Online Payment",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "30-31 South Part, Bilochi Nagar A, Amer",
-      "addressLocality": "Jaipur",
-      "addressRegion": "Rajasthan",
-      "postalCode": "302012",
-      "addressCountry": "IN"
-    },
     "areaServed": {
       "@type": "Country",
       "name": "India"
     },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
-      "name": "Ayurvedic Supplements",
+      "name": "Ayurvedic Wellness Products",
       "itemListElement": [
         {
           "@type": "Offer",
           "itemOffered": {
             "@type": "Product",
-            "name": "SUTRA GOLD+",
-            "@id": "https://prakritiherbs.in/#product-sutra-gold-plus"
+            "name": "Rishikul VigorKing Combo",
+            "@id": "https://prakritiherbs.in/#product-vigorking-combo"
           }
         }
       ]

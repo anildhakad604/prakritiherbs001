@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LP_CONFIG, SITE } from "@/lib/config";
 import { POLICIES, type PolicySlug } from "@/lib/policies";
 
 export default function PolicyPage({ slug }: { slug: PolicySlug }) {
@@ -12,24 +13,24 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
             ← Home
           </Link>
           <h1 className="mt-3 text-2xl sm:text-3xl font-extrabold">{policy.title}</h1>
-          <p className="mt-1 text-sm text-white/80">RoyalVeda Healthcare</p>
+          <p className="mt-1 text-sm text-white/80">{SITE.brandName}</p>
         </div>
       </header>
       <main className="max-w-3xl mx-auto px-4 sm:px-6 py-8">
         <article className="whitespace-pre-line text-[15px] leading-relaxed text-gray-800">{policy.content}</article>
         <div className="mt-10 border-t border-gray-200 pt-6 text-sm text-gray-600">
           <p className="font-semibold text-gray-800">Sampark</p>
-          <p className="mt-1">RoyalVeda Healthcare</p>
+          <p className="mt-1">{SITE.brandName}</p>
           <p>
             Email:{" "}
-            <a className="text-emerald-700 underline" href="mailto:help@royalvedahealthcare.com">
-              help@royalvedahealthcare.com
+            <a className="text-emerald-700 underline" href={`mailto:${LP_CONFIG.LP_CONTACT_EMAIL}`}>
+              {LP_CONFIG.LP_CONTACT_EMAIL}
             </a>
           </p>
           <p>
             Phone / WhatsApp:{" "}
-            <a className="text-emerald-700 underline" href="tel:+918968122246">
-              +91 89681 22246
+            <a className="text-emerald-700 underline" href={`tel:${SITE.helplineTel}`}>
+              {SITE.helplineSpaced}
             </a>
           </p>
         </div>

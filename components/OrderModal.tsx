@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { CircleAlert, CircleCheck, CircleCheckBig, LoaderCircle, MapPin, X } from "lucide-react";
-import { BRAND_GOLD, BRAND_GREEN as GREEN, FONT, PACKS, SITE, type Pack } from "@/lib/config";
+import { BRAND_GOLD, BRAND_GREEN as GREEN, FONT, LP_CONFIG, PACKS, SITE, inr, type Pack } from "@/lib/config";
+import { PRODUCT_IMAGES } from "@/lib/product";
 import {
   alreadyOrderedToday,
   getAgencySource,
@@ -120,7 +121,7 @@ function OrderSuccess({ onClose, pack, customerName, orderId }: { onClose: () =>
       >
         <strong style={{ fontSize: 15, color: "#111827" }}>{pack.label}</strong>
         <span style={{ color: "#6b7280", margin: "0 6px" }}>—</span>
-        <strong style={{ fontSize: 15, color: GREEN }}>₹{pack.price}</strong>
+        <strong style={{ fontSize: 15, color: GREEN }}>₹{inr(pack.price)}</strong>
       </div>
       {orderId && (
         <p style={{ fontSize: 12, color: "#6b7280", marginBottom: 12 }}>
@@ -324,7 +325,7 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
             city: city.trim() || undefined,
             state: state.trim() || undefined,
             quantity: pack.qty,
-            product: "SUTRA GOLD+",
+            product: LP_CONFIG.LP_PRODUCT_NAME,
             source: sourceRef.current.agency || "direct",
             visitorSource: sourceRef.current.visitor,
             websiteSource: websiteSource(),
@@ -447,18 +448,18 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
                 <div style={{ borderRadius: "20px 20px 0 0", overflow: "hidden" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
-                    src={bannerUrl || "/new-images/1.jpg"}
-                    alt="SUTRA GOLD+ Offer"
-                    style={{ width: "100%", display: "block", maxHeight: 200, objectFit: "cover" }}
+                    src={bannerUrl || PRODUCT_IMAGES.hero}
+                    alt={`${LP_CONFIG.LP_PRODUCT_NAME} Offer`}
+                    style={{ width: "100%", display: "block", maxHeight: 200, objectFit: "cover", objectPosition: "top" }}
                     onError={(e) => {
-                      (e.target as HTMLImageElement).src = "/new-images/1.jpg";
+                      (e.target as HTMLImageElement).src = PRODUCT_IMAGES.hero;
                     }}
                   />
                 </div>
 
                 <div style={{ padding: "10px 16px 16px" }}>
                   <h2 style={{ fontSize: 17, fontWeight: 700, color: GREEN, margin: "0 0 2px", textAlign: "center" }}>
-                    अपना पैक चुनें — COD उपलब्ध
+                    {PACKS.length > 1 ? "अपना पैक चुनें" : "अपना ऑर्डर बुक करें"} — COD उपलब्ध
                   </h2>
                   <p style={{ fontSize: 11, color: "#6b7280", textAlign: "center", margin: "0 0 8px" }}>
                     💰 कोई अग्रिम भुगतान नहीं — डिलीवरी पर भुगतान करें
@@ -479,6 +480,7 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
                     </div>
                   </div>
 
+                  {PACKS.length > 1 && (
                   <div style={{ display: "flex", gap: 8, marginBottom: 20 }}>
                     {PACKS.map((p, i) => {
                       const selected = i === packIndex;
@@ -521,12 +523,13 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
                           <div style={{ fontSize: 11, fontWeight: 700, color: selected ? GREEN : "#374151", marginTop: p.tag ? 4 : 0 }}>
                             {p.label}
                           </div>
-                          <div style={{ fontSize: 15, fontWeight: 800, color: GREEN, lineHeight: 1.2 }}>₹{p.price}</div>
+                          <div style={{ fontSize: 15, fontWeight: 800, color: GREEN, lineHeight: 1.2 }}>₹{inr(p.price)}</div>
                           <div style={{ fontSize: 10, color: "#6b7280", marginTop: 2 }}>{p.desc}</div>
                         </button>
                       );
                     })}
                   </div>
+                  )}
 
                   <div
                     style={{
@@ -543,7 +546,7 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
                     <span style={{ fontSize: 13, color: GREEN, fontWeight: 600 }}>
                       {pack.label} — {pack.desc}
                     </span>
-                    <span style={{ fontSize: 17, fontWeight: 800, color: GREEN }}>₹{pack.price}</span>
+                    <span style={{ fontSize: 17, fontWeight: 800, color: GREEN }}>₹{inr(pack.price)}</span>
                   </div>
 
                   <form onSubmit={onSubmit} noValidate>
@@ -731,7 +734,7 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
                           Order Place हो रहा है...
                         </>
                       ) : (
-                        <>🛒 ₹{pack.price} — COD Order करें</>
+                        <>🛒 ₹{inr(pack.price)} — COD Order करें</>
                       )}
                     </button>
                     <p style={{ textAlign: "center", fontSize: 11, color: "#9ca3af", marginTop: 8 }}>

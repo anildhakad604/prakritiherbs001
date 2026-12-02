@@ -1,19 +1,22 @@
 import type { Metadata, Viewport } from "next";
+import { LP_CONFIG, PRICE, SITE, inr } from "@/lib/config";
 import jsonLd from "@/lib/jsonld.json";
+import { PRODUCT_IMAGES } from "@/lib/product";
 import "./original.css";
 
-const SITE_URL = "https://prakritiherbs.in";
-const OG_IMAGE = `${SITE_URL}/images/og-sutra-gold.jpg`;
+const SITE_URL = SITE.url;
+const OG_IMAGE = `${SITE_URL}${PRODUCT_IMAGES.hero}`;
+const PRODUCT = LP_CONFIG.LP_PRODUCT_NAME;
+const TITLE = `${PRODUCT} | VigorKing Power Oil + Power Capsule | ${SITE.brandName}`;
+const DESCRIPTION = `Buy ${PRODUCT} — VigorKing Power Oil (15 ml) + VigorKing Power Capsule (30 capsules) by ${SITE.brandName}. 100% Ayurvedic, made with natural herbs like Ashwagandha, Shilajit, Safed Musli, Kaunch Beej and Shatavari. Price ₹${inr(PRICE)}. Cash on Delivery & free shipping across India.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title:
-    "SUTRA GOLD+ | Best Ayurvedic Supplement for Men | Stamina, Vitality & Strength | RoyalVeda Healthcare",
-  description:
-    "Buy SUTRA GOLD+ - India's premium Ayurvedic men's wellness supplement with 18+ powerful herbs including Shilajit, Ashwagandha & Safed Musli. GMP Certified, 100% Natural, Zero Side Effects. COD Available. Price ₹999. Free Shipping Pan-India. Supports stamina, energy & testosterone balance naturally.",
+  title: TITLE,
+  description: DESCRIPTION,
   keywords:
-    "ayurvedic supplement for men, best stamina booster India, shilajit ashwagandha capsules, men vitality supplement, SUTRA GOLD+, RoyalVeda Healthcare, GMP certified herbal supplement, COD ayurvedic supplement, natural testosterone booster India, ayurvedic medicine for men, herbal capsules men, safed musli supplement",
-  authors: [{ name: "RoyalVeda Healthcare" }],
+    "Rishikul VigorKing Combo, VigorKing Power Oil, VigorKing Power Capsule, RishiKul Herbs, ayurvedic stamina capsule, ashwagandha shilajit safed musli, ayurvedic oil for men, herbal wellness combo, COD ayurvedic product",
+  authors: [{ name: SITE.brandName }],
   robots: "index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1",
   alternates: {
     canonical: "/",
@@ -21,29 +24,27 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "SUTRA GOLD+ | Best Ayurvedic Supplement for Men | RoyalVeda Healthcare",
-    description:
-      "SUTRA GOLD+ — 18+ Powerful Ayurvedic Herbs. Shilajit, Ashwagandha, Safed Musli. GMP Certified. 100% Natural. Zero Side Effects. Price ₹999. COD Available across India. Supports stamina, vitality & energy naturally.",
+    title: TITLE,
+    description: DESCRIPTION,
     url: `${SITE_URL}/`,
-    siteName: "RoyalVeda Healthcare",
+    siteName: SITE.brandName,
     locale: "hi_IN",
     alternateLocale: ["en_IN"],
     images: [
       {
         url: OG_IMAGE,
-        width: 1200,
-        height: 630,
-        alt: "SUTRA GOLD+ - Premium Ayurvedic Supplement for Men by RoyalVeda Healthcare",
+        width: 1254,
+        height: 1254,
+        alt: `${PRODUCT} - VigorKing Power Oil + Power Capsule by ${SITE.brandName}`,
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SUTRA GOLD+ | Best Ayurvedic Supplement for Men | RoyalVeda Healthcare",
-    description:
-      "18+ Powerful Ayurvedic Herbs — Shilajit, Ashwagandha, Safed Musli. GMP Certified. ₹999. COD Available Pan-India.",
-    images: [{ url: OG_IMAGE, alt: "SUTRA GOLD+ Ayurvedic Supplement by RoyalVeda Healthcare" }],
+    title: TITLE,
+    description: `VigorKing Power Oil + Power Capsule. 100% Ayurvedic. ₹${inr(PRICE)}. COD Available Pan-India.`,
+    images: [{ url: OG_IMAGE, alt: `${PRODUCT} by ${SITE.brandName}` }],
   },
   icons: {
     icon: [
@@ -56,13 +57,11 @@ export const metadata: Metadata = {
   },
   other: {
     language: "Hindi, English",
-    "geo.region": "IN-RJ",
-    "geo.placename": "Jaipur, Rajasthan, India",
     "og:type": "product",
-    "product:price:amount": "999",
+    "product:price:amount": String(PRICE),
     "product:price:currency": "INR",
     "product:availability": "in stock",
-    "product:brand": "RoyalVeda Healthcare",
+    "product:brand": SITE.brandName,
     "product:category": "Ayurvedic Supplement",
     "product:condition": "new",
   },
@@ -85,7 +84,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
           href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
         />
-        <link rel="preload" as="image" href="/images/product-hero-v4.jpg" fetchPriority="high" />
+        <link rel="preload" as="image" href={PRODUCT_IMAGES.hero} fetchPriority="high" />
         {jsonLd.map((schema, i) => (
           <script
             key={i}

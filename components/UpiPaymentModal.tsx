@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import QRCode from "qrcode";
 import { FONT, UPI } from "@/lib/config";
 
 function upiLink(amount: number) {
@@ -19,18 +18,12 @@ function isMobileDevice() {
 export default function UpiPaymentModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [amount, setAmount] = useState<number>(UPI.defaultAmount);
   const [editing, setEditing] = useState(false);
-  const [qr, setQr] = useState("");
   const [mobile, setMobile] = useState(false);
+  // The merchant's own payment QR. It has no amount in it, so the
+  // customer types the amount shown above when they scan it.
+  const qr = UPI.qrImage;
 
   useEffect(() => setMobile(isMobileDevice()), []);
-
-  useEffect(() => {
-    if (!open) return;
-    const amt = Math.max(1, Math.round(Number(amount) || UPI.defaultAmount));
-    QRCode.toDataURL(upiLink(amt), { width: 240, margin: 1 })
-      .then(setQr)
-      .catch(() => setQr(""));
-  }, [open, amount]);
 
   if (!open) return null;
 
@@ -168,7 +161,7 @@ export default function UpiPaymentModal({ open, onClose }: { open: boolean; onCl
                 <summary style={{ cursor: "pointer", fontSize: 12, color: "#777", textAlign: "center" }}>या QR स्कैन करें</summary>
                 <div style={{ textAlign: "center", marginTop: 10 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={qr} alt="UPI QR" style={{ width: 200, height: 200 }} />
+                  <img src={qr} alt="UPI QR" style={{ width: 200, height: 200, display: "block", margin: "0 auto" }} />
                 </div>
               </details>
             )}
@@ -181,7 +174,7 @@ export default function UpiPaymentModal({ open, onClose }: { open: boolean; onCl
             <div style={{ textAlign: "center" }}>
               {qr ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={qr} alt="UPI QR" style={{ width: 240, height: 240, border: "1px solid #eee", borderRadius: 12 }} />
+                <img src={qr} alt="UPI QR" style={{ width: 240, height: 240, border: "1px solid #eee", borderRadius: 12, display: "block", margin: "0 auto" }} />
               ) : (
                 <div style={{ height: 240, display: "flex", alignItems: "center", justifyContent: "center", color: "#aaa" }}>
                   QR बन रहा है…

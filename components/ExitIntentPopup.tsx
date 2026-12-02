@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { openOrderModal } from "@/lib/config";
+import { LP_CONFIG, PRICE, inr, openOrderModal } from "@/lib/config";
 
 const SHOWN_KEY = "_pk_exit_cta_shown";
 const ENGAGED_SCROLL_RATIO = 0.45;
@@ -86,12 +86,12 @@ export default function ExitIntentPopup() {
           <span className="exit-cta-title-gold">यह ऑफर मत छोड़िए</span>
         </h2>
         <p className="exit-cta-sub">
-          SUTRA GOLD+ अभी सिर्फ <strong>₹999</strong> में
+          {LP_CONFIG.LP_PRODUCT_NAME} अभी सिर्फ <strong>₹{inr(PRICE)}</strong> में
           <br />
           <span className="exit-cta-cod">✅ Cash on Delivery उपलब्ध</span>
         </p>
-        <button type="button" className="exit-cta-btn" onClick={order} aria-label="अभी ऑर्डर करें ₹999 COD">
-          <span className="exit-cta-btn-text">अभी ऑर्डर करें ₹999 COD</span>
+        <button type="button" className="exit-cta-btn" onClick={order} aria-label={`अभी ऑर्डर करें ₹${inr(PRICE)} COD`}>
+          <span className="exit-cta-btn-text">अभी ऑर्डर करें ₹{inr(PRICE)} COD</span>
         </button>
         <p className="exit-cta-foot">🔒 100% Discreet Packaging · Free Delivery</p>
       </div>

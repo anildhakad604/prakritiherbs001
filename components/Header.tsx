@@ -170,7 +170,7 @@ export default function Header() {
 
         <div style={{ borderTop: "1px solid #eee", paddingTop: 16, fontSize: 12, color: "#777", fontFamily: FONT }}>
           <p style={{ margin: "0 0 2px", fontWeight: 600, color: BRAND_GREEN, fontSize: 11 }}>{SITE.brandNameHindi}</p>
-          <p style={{ margin: "0 0 2px" }}>{SITE.drawerAddress}</p>
+          {SITE.drawerAddress && <p style={{ margin: "0 0 2px" }}>{SITE.drawerAddress}</p>}
           <p style={{ margin: "0 0 2px" }}>📞 {LP_CONFIG.LP_CONTACT_PHONE}</p>
           <p style={{ margin: "0 0 2px" }}>📧 {LP_CONFIG.LP_CONTACT_EMAIL}</p>
           <p style={{ margin: "4px 0 0", fontSize: 10, color: "#aaa" }}>GSTIN: {SITE.gstin}</p>
