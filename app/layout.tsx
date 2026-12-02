@@ -8,7 +8,7 @@ const SITE_URL = SITE.url;
 const OG_IMAGE = `${SITE_URL}${PRODUCT_IMAGES.hero}`;
 const PRODUCT = LP_CONFIG.LP_PRODUCT_NAME;
 const TITLE = `${PRODUCT} | VigorKing Power Oil + Power Capsule | ${SITE.brandName}`;
-const DESCRIPTION = `Buy ${PRODUCT} — VigorKing Power Oil (15 ml) + VigorKing Power Capsule (30 capsules) by ${SITE.brandName}. 100% Ayurvedic, made with natural herbs like Ashwagandha, Shilajit, Safed Musli, Kaunch Beej and Shatavari. Price ₹${inr(PRICE)}. Cash on Delivery & free shipping across India.`;
+const DESCRIPTION = `Buy ${PRODUCT} — VigorKing Power Oil (15 ml) + VigorKing Power Capsule (30 capsules) by ${SITE.brandName}. 100% Ayurvedic, made with natural herbs like Ashwagandha, Shilajit, Safed Musli, Kaunch Beej and Shatavari. Packs from ₹${inr(PRICE)} (1-month course). Cash on Delivery & free shipping across India.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: TITLE,
-    description: `VigorKing Power Oil + Power Capsule. 100% Ayurvedic. ₹${inr(PRICE)}. COD Available Pan-India.`,
+    description: `VigorKing Power Oil + Power Capsule. 100% Ayurvedic. From ₹${inr(PRICE)}. COD Available Pan-India.`,
     images: [{ url: OG_IMAGE, alt: `${PRODUCT} by ${SITE.brandName}` }],
   },
   icons: {

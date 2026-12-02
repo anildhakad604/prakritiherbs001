@@ -9,16 +9,16 @@ export const FONT = "system-ui, -apple-system, Roboto, Arial, sans-serif";
 export const BRAND_GREEN = "#39593d";
 export const BRAND_GOLD = "#e6cf73";
 
-/** Product price and MRP (₹). */
-export const PRICE = 1999;
+/** Starting price (1 pack) and MRP of one pack (₹). Other packs are in PACKS below. */
+export const PRICE = 1499;
 export const MRP = 3999;
 
-/** Formats a rupee amount Indian-style, e.g. 1999 → "1,999". */
+/** Formats a rupee amount Indian-style, e.g. 1499 → "1,499". */
 export function inr(amount: number): string {
   return amount.toLocaleString("en-IN");
 }
 
-/** Discount vs MRP, rounded to a whole percent (1999 vs 3999 → 50). */
+/** Discount vs MRP, rounded to a whole percent (1499 vs 3999 → 63). */
 export const SAVE_PERCENT = Math.round(((MRP - PRICE) / MRP) * 100);
 
 export const LP_CONFIG = {
@@ -56,8 +56,8 @@ export const UPI = {
   payeeName: "RishiKul Herbs",
   /** The client's own payment QR (PhonePe), shown in the modal. */
   qrImage: "/images/payment-qr.jpg",
-  /** Price with the 10% online-payment discount: ₹1,999 → ₹1,799. */
-  defaultAmount: 1799,
+  /** 1-pack price with the 10% online-payment discount: ₹1,499 → ₹1,349. */
+  defaultAmount: 1349,
   note: "Rishikul VigorKing Combo Order",
 };
 
@@ -72,7 +72,9 @@ export type Pack = {
 
 /** Pack options in the order form. With one pack the picker is hidden. */
 export const PACKS: Pack[] = [
-  { qty: 1, label: "1 Combo Pack", price: PRICE, mrp: MRP, tag: null, desc: "ऑयल (15 ml) + 30 कैप्सूल" },
+  { qty: 1, label: "1 Pack", price: PRICE, mrp: MRP, tag: null, desc: "1 महीने का कोर्स" },
+  { qty: 2, label: "2 Packs", price: 1999, mrp: MRP * 2, tag: "Best Seller", desc: "2 महीने का कोर्स" },
+  { qty: 3, label: "3 Packs", price: 2399, mrp: MRP * 3, tag: "Best Value", desc: "3 महीने का कोर्स" },
 ];
 
 /** Fires the global event that opens the COD order modal. */

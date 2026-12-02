@@ -39,7 +39,7 @@
     "@id": "https://prakritiherbs.in/#website",
     "url": "https://prakritiherbs.in",
     "name": "RishiKul Herbs",
-    "description": "Shop Rishikul VigorKing Combo — VigorKing Power Oil + Power Capsule. 100% Ayurvedic. COD available across India. Price ₹1,999.",
+    "description": "Shop Rishikul VigorKing Combo — VigorKing Power Oil + Power Capsule. 100% Ayurvedic. COD available across India. Packs from ₹1,499.",
     "publisher": {
       "@id": "https://prakritiherbs.in/#organization"
     },
@@ -82,7 +82,7 @@
       "@id": "https://prakritiherbs.in/#offer-vigorking-combo",
       "url": "https://prakritiherbs.in/",
       "priceCurrency": "INR",
-      "price": "1999",
+      "price": "1499",
       "priceValidUntil": "2027-12-31",
       "availability": "https://schema.org/InStock",
       "itemCondition": "https://schema.org/NewCondition",
@@ -173,7 +173,7 @@
         "name": "What is the price of Rishikul VigorKing Combo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Rishikul VigorKing Combo costs ₹1,999 (MRP ₹3,999). Cash on Delivery (COD) is available across India."
+          "text": "1 pack (1-month course) costs ₹1,499, 2 packs (2-month course) cost ₹1,999 and 3 packs (3-month course) cost ₹2,399. Cash on Delivery (COD) is available across India."
         }
       },
       {
@@ -255,11 +255,11 @@
     "@type": "Store",
     "@id": "https://prakritiherbs.in/#store",
     "name": "RishiKul Herbs",
-    "description": "Buy Rishikul VigorKing Combo online with COD across India. ₹1,999.",
+    "description": "Buy Rishikul VigorKing Combo online with COD across India. Packs from ₹1,499.",
     "url": "https://prakritiherbs.in",
     "telephone": "+918871327436",
     "email": "support@rishikulherbs.com",
-    "priceRange": "₹1999",
+    "priceRange": "₹1499 - ₹2399",
     "currenciesAccepted": "INR",
     "paymentAccepted": "Cash on Delivery, Online Payment",
     "areaServed": {
