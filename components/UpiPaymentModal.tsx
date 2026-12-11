@@ -2,14 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { FONT, UPI } from "@/lib/config";
-
-function upiLink(amount: number) {
-  const pa = encodeURIComponent(UPI.id);
-  const pn = encodeURIComponent(UPI.payeeName);
-  const am = encodeURIComponent(String(amount));
-  const tn = encodeURIComponent(UPI.note);
-  return `upi://pay?pa=${pa}&pn=${pn}&am=${am}&cu=INR&tn=${tn}`;
-}
+import { upiPayLink, upiQrDataUrl } from "@/lib/upi";
 
 function isMobileDevice() {
   return typeof navigator !== "undefined" && /android|iphone|ipad|ipod|mobile/i.test(navigator.userAgent);
@@ -19,16 +12,30 @@ export default function UpiPaymentModal({ open, onClose }: { open: boolean; onCl
   const [amount, setAmount] = useState<number>(UPI.defaultAmount);
   const [editing, setEditing] = useState(false);
   const [mobile, setMobile] = useState(false);
-  // The merchant's own payment QR. It has no amount in it, so the
-  // customer types the amount shown above when they scan it.
-  const qr = UPI.qrImage;
+  const payAmount = Math.max(1, Math.round(Number(amount) || UPI.defaultAmount));
+  // QR with the amount inside, so the UPI app opens with ₹payAmount already filled in.
+  // If it cannot be drawn, the client's own QR poster (no amount) is shown instead.
+  const [qrFor, setQrFor] = useState<{ amount: number; src: string } | null>(null);
+  const [qrFailed, setQrFailed] = useState(false);
+  const qr = qrFor?.amount === payAmount ? qrFor.src : qrFailed ? UPI.qrImage : null;
 
   useEffect(() => setMobile(isMobileDevice()), []);
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    upiQrDataUrl(upiPayLink(UPI.qrId, UPI.qrName, payAmount, UPI.note))
+      .then((src) => !cancelled && setQrFor({ amount: payAmount, src }))
+      .catch(() => !cancelled && setQrFailed(true));
+    return () => {
+      cancelled = true;
+    };
+  }, [open, payAmount]);
 
   if (!open) return null;
 
   const payNow = () => {
-    const link = upiLink(Math.max(1, Math.round(Number(amount) || UPI.defaultAmount)));
+    const link = upiPayLink(UPI.id, UPI.payeeName, payAmount, UPI.note);
     try {
       window.location.href = link;
     } catch {
@@ -169,7 +176,7 @@ export default function UpiPaymentModal({ open, onClose }: { open: boolean; onCl
         ) : (
           <>
             <p style={{ margin: "0 0 14px", fontSize: 13, color: "#666", textAlign: "center" }}>
-              अपने फ़ोन के किसी भी UPI ऐप (PhonePe / GPay / Paytm) से यह QR स्कैन करके ₹{amount} का भुगतान करें। फिर स्क्रीनशॉट WhatsApp पर भेज दें।
+              अपने फ़ोन के किसी भी UPI ऐप (PhonePe / GPay / Paytm) से यह QR स्कैन करें — ₹{payAmount} अपने आप भर जाएगा। भुगतान करके स्क्रीनशॉट WhatsApp पर भेज दें।
             </p>
             <div style={{ textAlign: "center" }}>
               {qr ? (

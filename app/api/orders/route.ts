@@ -12,9 +12,13 @@ import { validMobile } from "@/lib/utils";
  */
 export const maxDuration = 300;
 
-function optional(value: unknown): string | null {
-  const s = typeof value === "string" ? value.trim() : "";
-  return s || null;
+/** A trimmed string field capped at `max` characters; anything that isn't a string is "". */
+function text(value: unknown, max: number): string {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+
+function optional(value: unknown, max = 80): string | null {
+  return text(value, max) || null;
 }
 
 export async function POST(req: Request) {
@@ -24,15 +28,18 @@ export async function POST(req: Request) {
   } catch {
     return NextResponse.json({ success: false, error: "Invalid JSON" }, { status: 400 });
   }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ success: false, error: "Invalid JSON" }, { status: 400 });
+  }
 
   // Honeypot: bots fill the hidden field — pretend success, store nothing.
   if (typeof body._wurl === "string" && body._wurl.trim()) {
     return NextResponse.json({ success: true, orderId: null });
   }
 
-  const name = String(body.name ?? "").trim();
+  const name = text(body.name, 120);
   const phone = validMobile(body.phone);
-  const address = String(body.address ?? "").trim();
+  const address = text(body.address, 500);
   const pincode = String(body.pincode ?? "").replace(/\D/g, "");
   // Price comes from our own pack list, never from the browser.
   const pack = PACKS.find((p) => p.qty === Number(body.quantity ?? 1));
@@ -48,7 +55,8 @@ export async function POST(req: Request) {
     ["utm_campaign", body.utmCampaign],
     ["src", body.source],
   ]
-    .filter(([, v]) => typeof v === "string" && v && v !== "direct")
+    .map(([k, v]) => [k, text(v, 120)])
+    .filter(([, v]) => v && v !== "direct")
     .map(([k, v]) => `${k}=${v}`);
 
   const order: CrmOrder = {

@@ -67,7 +67,25 @@ describe("POST /api/orders: validation", () => {
     expect(await res.json()).toEqual({ success: false, error: "Invalid JSON" });
   });
 
+  it.each(["null", "[]", "123", '"text"'])("rejects a JSON body of %s with 400 (not a 500)", async (raw) => {
+    const res = await post(raw);
+    expect(res.status).toBe(400);
+    expect(h.insertOrder).not.toHaveBeenCalled();
+  });
+
+  it("caps very long fields and tracking values", async () => {
+    await post({ ...validBody, name: "N".repeat(200_000), address: "A".repeat(2000), city: "C".repeat(500), utmCampaign: "U".repeat(500) });
+    const row = h.insertOrder.mock.calls[0][0];
+    expect(row.name).toHaveLength(120);
+    expect(row.address).toHaveLength(500);
+    expect(row.city).toHaveLength(80);
+    expect(row.remark).toMatch(new RegExp(`utm_campaign=U{120}$`));
+  });
+
   it.each([
+    ["name is an object", { name: { first: "Ramesh" } }],
+    ["name is an array", { name: ["Ramesh", "Kumar"] }],
+    ["address is a number", { address: 12345 }],
     ["name too short", { name: "A" }],
     ["name blank", { name: "   " }],
     ["phone invalid", { phone: "12345" }],

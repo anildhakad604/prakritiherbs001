@@ -54,7 +54,13 @@ export const SITE = {
 export const UPI = {
   id: "Rishikulherbs@ybl",
   payeeName: "RishiKul Herbs",
-  /** The client's own payment QR (PhonePe), shown in the modal. */
+  /**
+   * The QR shown on desktop is generated with the amount in it, for the same payee as the
+   * client's own PhonePe QR poster (which has no amount, so apps asked for it).
+   */
+  qrId: "rishikulherbs@axl",
+  qrName: "RISHIKUL HERBS",
+  /** The client's own QR poster: shown only if the generated QR cannot be drawn. */
   qrImage: "/images/payment-qr.jpg",
   /** 1-pack price with the 10% online-payment discount: ₹1,499 → ₹1,349. */
   defaultAmount: 1349,
