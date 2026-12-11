@@ -7,7 +7,7 @@ import { validMobile } from "@/lib/utils";
 
 /**
  * Logins to the DB server take 5 s to over 45 s. The customer waits up to CUSTOMER_WAIT_MS for
- * their RKH#### order ID; the save then continues in after(). 3 attempts of up to ~75 s each fit
+ * their RKCRM##### order ID; the save then continues in after(). 3 attempts of up to ~75 s each fit
  * in 300 s (Vercel Fluid compute allows 300 s on Hobby).
  */
 export const maxDuration = 300;

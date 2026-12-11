@@ -83,10 +83,10 @@ export const PACKS: Pack[] = [
  */
 export const CRM_ORDER = {
   /**
-   * Website order IDs: this prefix + a running number shared with the other website (RKH0001, RKH0002, …),
+   * Website order IDs: this prefix + a running number shared with the other website (RKCRM00001, RKCRM00002, …),
    * assigned by the database. The CRM's own orders use "RRRCRM####", so the two can't collide.
    */
-  ORDER_ID_PREFIX: "RKH",
+  ORDER_ID_PREFIX: "RKCRM",
   STATUS: "Confirm Order",
   PAYMENT_STATUS: "Pending",
   /** Product name as the CRM knows it (its product filter matches on this). */

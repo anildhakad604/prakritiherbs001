@@ -19,7 +19,7 @@ import { CRM_ORDER } from "@/lib/config";
 import type { CrmOrder } from "@/lib/db";
 import { CUSTOMER_WAIT_MS, RETRY_DELAYS_MS } from "@/lib/orders";
 
-const saved = { orderId: "RKH0001", id: 1450, duplicate: false };
+const saved = { orderId: "RKCRM00001", id: 1450, duplicate: false };
 
 const validBody = {
   name: "  Ramesh Kumar ",
@@ -97,15 +97,15 @@ describe("POST /api/orders: validation", () => {
 });
 
 describe("POST /api/orders: saving", () => {
-  it("returns the RKH order id assigned by the database and inserts the mapped CRM row", async () => {
+  it("returns the RKCRM order id assigned by the database and inserts the mapped CRM row", async () => {
     const res = await post(validBody);
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ success: true, orderId: "RKH0001" });
+    expect(await res.json()).toEqual({ success: true, orderId: "RKCRM00001" });
 
     expect(h.insertOrder).toHaveBeenCalledTimes(1);
     const row: CrmOrder = h.insertOrder.mock.calls[0][0];
     expect(row).toEqual({
-      orderIdPrefix: "RKH",
+      orderIdPrefix: "RKCRM",
       name: "Ramesh Kumar",
       phone: "9876543210",
       address: "12, MG Road",
@@ -126,9 +126,9 @@ describe("POST /api/orders: saving", () => {
     expect(h.appendRecord).not.toHaveBeenCalled();
   });
 
-  it("uses the shared RKH prefix and the CRM's product/status values", () => {
+  it("uses the shared RKCRM prefix and the CRM's product/status values", () => {
     expect(CRM_ORDER).toMatchObject({
-      ORDER_ID_PREFIX: "RKH",
+      ORDER_ID_PREFIX: "RKCRM",
       STATUS: "Confirm Order",
       PAYMENT_STATUS: "Pending",
       PRODUCT_NAME: "VigorKing Power Combo",
@@ -137,8 +137,8 @@ describe("POST /api/orders: saving", () => {
   });
 
   it("returns the first order's id for a de-duplicated repeat", async () => {
-    h.insertOrder.mockResolvedValue({ orderId: "RKH0007", id: 1456, duplicate: true });
-    expect(await (await post(validBody)).json()).toEqual({ success: true, orderId: "RKH0007" });
+    h.insertOrder.mockResolvedValue({ orderId: "RKCRM00007", id: 1456, duplicate: true });
+    expect(await (await post(validBody)).json()).toEqual({ success: true, orderId: "RKCRM00007" });
   });
 
   it.each([
@@ -173,7 +173,7 @@ describe("POST /api/orders: slow or failing database", () => {
     const pending = post(validBody);
     await vi.advanceTimersByTimeAsync(RETRY_DELAYS_MS[1] + RETRY_DELAYS_MS[2]);
     const res = await pending;
-    expect(await res.json()).toEqual({ success: true, orderId: "RKH0001" });
+    expect(await res.json()).toEqual({ success: true, orderId: "RKCRM00001" });
     expect(h.insertOrder).toHaveBeenCalledTimes(3);
     await settle();
     expect(h.appendRecord).not.toHaveBeenCalled();
