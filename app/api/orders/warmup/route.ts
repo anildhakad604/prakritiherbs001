@@ -8,7 +8,9 @@ export async function POST() {
   try {
     await getPool();
     return NextResponse.json({ ready: true });
-  } catch {
+  } catch (err) {
+    // Logged so Vercel → Logs shows why (missing env var, login failed, timeout, …).
+    console.error("[db] warmup failed:", err instanceof Error ? err.message : err);
     return NextResponse.json({ ready: false }, { status: 503 });
   }
 }

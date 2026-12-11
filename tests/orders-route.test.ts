@@ -206,6 +206,12 @@ describe("POST /api/orders: slow or failing database", () => {
     const [name, record] = h.appendRecord.mock.calls[0];
     expect(name).toBe("orders-unsaved");
     expect(record).toMatchObject({ phone: "9876543210", price: 1999, address: "12, MG Road", quantity: 2 });
+    // The whole order is in the log line, so it can be recovered from Vercel → Logs (no writable disk there).
+    const logged = (console.error as unknown as { mock: { calls: unknown[][] } }).mock.calls.map((c) => String(c[0])).find((m) => m.includes("ORDER NOT SAVED TO DB"));
+    expect(logged).toContain("Failed to connect");
+    expect(logged).toContain('"phone":"9876543210"');
+    expect(logged).toContain('"address":"12, MG Road"');
+    expect(logged).toContain('"price":1999');
   });
 
   it("waits less than the client's 45 s timeout, and the function can outlive 3 slow attempts", () => {
