@@ -32,7 +32,7 @@ export const LP_CONFIG = {
 } as const;
 
 export const SITE = {
-  url: "https://prakritiherbs.in",
+  url: "https://www.rishikulherbs.shop",
   brandName: "RishiKul Herbs",
   brandNameHindi: "ऋषिकुल हर्ब्स",
   /** Full horizontal logo (header, menu). */
@@ -76,6 +76,24 @@ export const PACKS: Pack[] = [
   { qty: 2, label: "2 Packs", price: 1999, mrp: MRP * 2, tag: "Best Seller", desc: "2 महीने का कोर्स" },
   { qty: 3, label: "3 Packs", price: 2399, mrp: MRP * 3, tag: "Best Value", desc: "3 महीने का कोर्स" },
 ];
+
+/**
+ * How website orders are written to dbo.TblOrders in the CRM database.
+ * Values match what the CRM's existing rows use, so its filters and reports pick them up.
+ */
+export const CRM_ORDER = {
+  /**
+   * Website order IDs: this prefix + a running number shared with the other website (RKH0001, RKH0002, …),
+   * assigned by the database. The CRM's own orders use "RRRCRM####", so the two can't collide.
+   */
+  ORDER_ID_PREFIX: "RKH",
+  STATUS: "Confirm Order",
+  PAYMENT_STATUS: "Pending",
+  /** Product name as the CRM knows it (its product filter matches on this). */
+  PRODUCT_NAME: "VigorKing Power Combo",
+  WEBSITE_SOURCE: "rishikulherbs.shop",
+  CHANNEL_NAME: "rishikulherbs.shop",
+};
 
 /** Fires the global event that opens the COD order modal. */
 export function openOrderModal() {

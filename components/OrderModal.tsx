@@ -12,6 +12,7 @@ import {
   getUtm,
   getVisitorSource,
   isValidIndianMobile,
+  markOrderedToday,
   normalizePhone,
   resolveWebsiteSource,
   validMobile,
@@ -253,6 +254,11 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
+  // Open the (slow) database connection while the customer fills in the form.
+  useEffect(() => {
+    if (open) fetch("/api/orders/warmup", { method: "POST", keepalive: true }).catch(() => {});
+  }, [open]);
+
   // Focus the phone field shortly after opening.
   useEffect(() => {
     if (!open) return;
@@ -312,11 +318,14 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
     setSubmitting(true);
     try {
       const utm = getUtm();
+      let accepted = false;
       let newOrderId: string | undefined;
       try {
         const res = await fetch("/api/orders", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          // The server waits up to 25 s for the database; a retry after this is de-duplicated server-side.
+          signal: AbortSignal.timeout(45_000),
           body: JSON.stringify({
             name: name.trim(),
             phone: mobile,
@@ -339,8 +348,15 @@ export default function OrderModal({ open, onClose, bannerUrl }: { open: boolean
             _wurl: "",
           }),
         });
-        if (res.ok) newOrderId = (await res.json()).orderId;
+        if (res.ok) {
+          const data = await res.json();
+          accepted = data.success === true;
+          newOrderId = data.orderId || undefined; // empty while the DB is still assigning the RKH#### id
+        }
       } catch {}
+      // Only confirm when the server accepted the order; otherwise let the customer retry or call.
+      if (!accepted) throw new Error("Order was not accepted by the server");
+      markOrderedToday(mobile);
       setSubmitting(false);
       setOrderId(newOrderId);
       setSuccess(true);

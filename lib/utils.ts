@@ -32,6 +32,13 @@ export function alreadyOrderedToday(phone: string): boolean {
   }
 }
 
+/** Remembers (in this browser) that this phone ordered today, so a repeat order is blocked. */
+export function markOrderedToday(phone: string): void {
+  try {
+    localStorage.setItem(`crm_ordered_${phone}_${istDate()}`, "1");
+  } catch {}
+}
+
 export function getCartSessionId(): string {
   const key = "_pk_cid";
   try {
