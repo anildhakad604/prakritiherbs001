@@ -60,8 +60,12 @@ export default function Footer() {
             <div style={{ flex: "1 1 100px" }}>
               <h4 style={headingStyle}>MENU</h4>
               <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                {["Home", "Shop", "Contact"].map((label) => (
-                  <a key={label} href="#" style={linkStyle}>
+                {[
+                  ["Home", "/"],
+                  ["Shop", "/"],
+                  ["Contact", "/contact"],
+                ].map(([label, href]) => (
+                  <a key={label} href={href} style={linkStyle}>
                     {label}
                   </a>
                 ))}
@@ -70,8 +74,13 @@ export default function Footer() {
             <div style={{ flex: "1 1 130px" }}>
               <h4 style={headingStyle}>POLICY</h4>
               <div style={{ display: "flex", flexDirection: "column", gap: 3 }}>
-                {["Privacy", "Refund", "Shipping", "Terms"].map((label) => (
-                  <a key={label} href="#" style={linkStyle}>
+                {[
+                  ["Privacy", "/privacy"],
+                  ["Refund", "/refund"],
+                  ["Shipping", "/shipping"],
+                  ["Terms", "/terms"],
+                ].map(([label, href]) => (
+                  <a key={label} href={href} style={linkStyle}>
                     {label}
                   </a>
                 ))}

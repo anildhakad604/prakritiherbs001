@@ -74,7 +74,36 @@ Agar aapne is app me Facebook Login ka istemal kiya hai, to aap Facebook par jaa
 Facebook -> Settings & Privacy -> Settings -> Apps and Websites -> app chunein -> Remove.
 Iske baad bhi hamare paas jo data bacha ho use hatwane ke liye upar diye pate par sampark karein.`;
 
-export type PolicySlug = "disclaimer" | "terms" | "privacy" | "refund" | "data-deletion";
+const SHIPPING = `SHIPPING COVERAGE:
+We deliver across India through trusted courier partners.
+
+DISPATCH TIME:
+Orders are dispatched within 24–48 hours of confirmation.
+
+DELIVERY TIME:
+Estimated delivery is 4–7 business days depending on your location. Remote areas may take longer.
+
+SHIPPING CHARGES:
+Shipping is free on all orders.
+
+DISCREET PACKAGING:
+All orders are shipped in plain, neutral packaging with no product details on the outer box.
+
+ORDER TRACKING:
+Tracking details are shared via SMS/WhatsApp once your order is dispatched.`;
+
+const CONTACT = `We are happy to help with orders, delivery and product questions.
+
+SUPPORT HOURS:
+Monday to Saturday, 10:00 AM – 7:00 PM.
+
+PHONE / WHATSAPP:
+${SITE.helplineSpaced}
+
+EMAIL:
+${LP_CONFIG.LP_CONTACT_EMAIL}`;
+
+export type PolicySlug = "disclaimer" | "terms" | "privacy" | "refund" | "shipping" | "contact" | "data-deletion";
 
 export const POLICIES: Record<PolicySlug, { title: string; content: string }> = {
   disclaimer: { title: "Disclaimer", content: DISCLAIMER },
@@ -82,5 +111,7 @@ export const POLICIES: Record<PolicySlug, { title: string; content: string }> = 
   privacy: { title: "Privacy Policy", content: PRIVACY },
   // The live site shows the Terms text on the refund page.
   refund: { title: "Refund & Return Policy", content: TERMS },
+  shipping: { title: "Shipping Policy", content: SHIPPING },
+  contact: { title: "Contact Us", content: CONTACT },
   "data-deletion": { title: "Data Deletion Instructions", content: DATA_DELETION },
 };

@@ -39,6 +39,7 @@ export default function PolicyPage({ slug }: { slug: PolicySlug }) {
           <Link href="/terms" className="underline">Terms &amp; Conditions</Link>
           <Link href="/privacy" className="underline">Privacy Policy</Link>
           <Link href="/refund" className="underline">Refund Policy</Link>
+          <Link href="/shipping" className="underline">Shipping Policy</Link>
           <Link href="/data-deletion" className="underline">Data Deletion</Link>
         </nav>
       </main>
